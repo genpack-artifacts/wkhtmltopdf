@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>請求書（サンプル）</title>
+  <style>
+    /* ベース */
+    :root {
+      --ink: #222;
+      --muted: #666;
+      --line: #ccc;
+      --accent: #f2f2f2;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "YuGothic", "Meiryo", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      background: #fff;
+    }
+    .page {
+      max-width: 800px; /* だいたいA4の印刷幅に近い */
+      margin: 24px auto 64px;
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+    header .meta {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 32px;
+      margin-bottom: 24px;
+    }
+    .box {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      background: #fff;
+    }
+    .box h2 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .box p {
+      margin: 0.2em 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0 8px;
+      font-size: 14px;
+    }
+    thead th {
+      background: var(--accent);
+      border: 1px solid var(--line);
+      padding: 8px;
+      text-align: left;
+      font-weight: 700;
+    }
+    tbody td {
+      border: 1px solid var(--line);
+      padding: 8px;
+    }
+    td.num, th.num { text-align: right; white-space: nowrap; }
+    tfoot td {
+      border: 1px solid var(--line);
+      padding: 8px;
+      font-weight: 700;
+      background: #fafafa;
+    }
+    .note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .actions {
+      margin: 16px 0 0;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn:hover { background: #f9f9f9; }
+    .payto {
+      margin-top: 16px;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+    }
+    @media print {
+      .page {
+        border: none;
+        border-radius: 0;
+        margin: 0;
+        padding: 0;
+        width: auto;
+        max-width: none;
+      }
+      .actions { display: none; }
+      @page {
+        size: A4;
+        margin: 18mm 16mm;
+      }
+      header h1 { margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page" role="document" aria-label="請求書">
+    <header>
+      <h1>請求書</h1>
+      <div class="meta">
+        <div>発行日: 2025年9月13日</div>
+        <div>請求番号: INV-20250913-001</div>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="請求元・請求先">
+      <div class="box">
+        <h2>請求元</h2>
+        <p>株式会社テスト商事</p>
+        <p>住所: 東京都千代田区1-2-3</p>
+        <p>電話: 03-1234-5678</p>
+      </div>
+      <div class="box">
+        <h2>請求先</h2>
+        <p>株式会社サンプル工業</p>
+        <p>住所: 大阪府大阪市北区4-5-6</p>
+        <p>電話: 06-8765-4321</p>
+      </div>
+    </section>
+
+    <section aria-label="明細">
+      <table>
+        <thead>
+          <tr>
+            <th>品目</th>
+            <th class="num">数量</th>
+            <th class="num">単価</th>
+            <th class="num">金額</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>商品A</td>
+            <td class="num">2</td>
+            <td class="num">¥5,000</td>
+            <td class="num">¥10,000</td>
+          </tr>
+          <tr>
+            <td>商品B</td>
+            <td class="num">5</td>
+            <td class="num">¥2,000</td>
+            <td class="num">¥10,000</td>
+          </tr>
+          <tr>
+            <td>商品C</td>
+            <td class="num">1</td>
+            <td class="num">¥15,000</td>
+            <td class="num">¥15,000</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3" class="num">合計</td>
+            <td class="num">¥35,000</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <section class="payto" aria-label="支払情報">
+      <div>支払期限: 2025年9月30日</div>
+      <div>振込先: 三菱UFJ銀行 本店営業部 普通 1234567</div>
+    </section>
+
+    <p class="note">※ 本サンプルはレイアウト確認用です。実際のご請求額・お振込先はご契約内容に従います。</p>
+
+    <div class="actions">
+      <button class="btn" onclick="window.print()">印刷</button>
+    </div>
+  </div>
+</body>
+</html>

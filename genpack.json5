@@ -1,0 +1,12 @@
+{
+    packages: [
+        "genpack/paravirt",
+
+        "media-gfx/wkhtmltopdf",
+        "media-fonts/noto-cjk", // Need some CJK font to render CJK characters correctly
+    ],
+    use: {
+        "media-libs/libglvnd": "X",
+        "x11-libs/libxkbcommon": "X",
+    }
+}
